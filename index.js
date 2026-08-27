@@ -69,7 +69,7 @@ const projectData = [
         image: "img/ecoquest-pjt.png",
         details_img: "img/ecoquest_detailed_img.png",
         title: "EcoQuest",
-        description: "A web app project that enables users to track their contributions and promotes environmental sustainability and awareness.",
+        description: "A web app project that enables users to track their contributions, earn rewards, and promotes environmental sustainability and awareness.",
         skills: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
         source: "https://github.com/ivpannn/EcoQuest"
     },
