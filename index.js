@@ -78,7 +78,7 @@ const projectData = [
         image: "img/portfolio_flyer.png",
         details_img: "img/portfolio_flyer.png",
         title: "Portfolio Website",
-        description: "A personal portfolio website to showcase my projects and skills.",
+        description: "A personal portfolio website to showcase my projects and skills. Built from scratch with no external frameworks.",
         skills: ["HTML", "CSS", "JavaScript"],
         source: "https://github.com/ivpannn/portfolio"
     },
@@ -162,26 +162,24 @@ const experienceData = [
         duration: "Part-time • May 2024 - Jul 2024 • 3 mos",
         achievements: [
             "✅ Assisted with both client communication and project coordination",
-            "✅ Brought in a potential client that worth over 100k, which is successfully closed by my senior",
-            "✅ Completed client invitations that led to more than five successfully closed deals",
-            "✅ Ability to handle customer inquiries, concerns, and complaints effectively",
-            "✅ Ability to identify customer needs and tailor sales approaches accordingly"
+            "✅ Generated 5+ successful client conversions contributing to over RM100,000 in closed deals by identifying customer needs and tailoring communication strategies",
+            "✅ Increased client engagement rate through structured outreach and follow-up processes, improving overall conversion effectiveness",
+            "✅ Collaborated with team members to support sales pipeline tracking and client coordination, ensure timely deal progression"
         ],
         image: ["img/dreamhouz.png", "img/dreamhouz3.png", "img/dreamhouz2.png"],
         skills: ["Strategic communication", "Storytelling and presentation", "Behavior Analysis", "Tone Control"]
     },
 
     {
-        company: "Knorr Event Crew | Knorr sdn bhd | 2025",
-        duration: "Event Crew • 7 Oct 2025 - 16 Oct 2025 • 10 days",
+        company: "Event Operation Executive | Arcadia Solutions Sdn Bhd | 2025",
+        duration: "Freelance • Oct 2025 - Dec 2025 • 3 mos",
         achievements: [
-            "✅ Assisted in event setup, coordination, and teardown tasks efficiently",
-            "✅ Collaborated with teammates to ensure smooth event flow and logistics",
             "✅ Communicated effectively with guests and staff to provide support and information",
-            "✅ Solved on-site problems quickly and adapted to last-minute changes",
-            "✅ Encourage customers to engage with the event's game and distribution gift"
+            "✅ Spearheaded face-to-face promotional activations and direct engagement initiatives to acquire and generate highvalue user leads on-site",
+            "✅ Managed end-to-end event operations, including setup, crowd control, and real-time problem-solving",
+            "✅ Managed end-to-end event floor execution, ensuring smooth attendee flow and efficient post-event dismantling and teardown operations",
         ],
-        image: ["img/knorr.jpg", "img/knorr3.png", "img/knorr2.jpeg"],
+        image: ["img/concert.jpeg", "img/knorr3.png", "img/knorr2.jpeg"],
         skills: ["Product promotion", "Consumer engagement", "Booth operation"]
     },
 
@@ -234,8 +232,8 @@ const educationData = [
         institution: "Asia Pacific University",
         program: "Diploma in Software Engineering",
         achievements: [
-            "A CGPA of 3.92 was maintained throughout the diploma studies",
-            "4.0 GPA for both first, second & fourth semesters",
+            "A CGPA of 3.94 was maintained throughout the diploma studies",
+            "4.0 GPA for both first, second, fourth, and fifth semesters",
             "Full-stack developer (Built mobile and web applications using modern technologies)",
             "Rust Malaysia Greet-Up Meetup"
         ]
@@ -245,10 +243,10 @@ const educationData = [
         institution: "Sijil Pelajaran Malaysia - SMK Dato Onn",
         program: "Multimedia stream (SPM, Malaysia national examination)",
         achievements: [
-            "Basic in Microsoft Office Suite (Word, Excel, PowerPoint)",
-            "Basic graphic design software (e.g., Adobe Photoshop)",
-            "Basic versatile animator in 2D and 3D animation techniques (Adobe Flash, Autodesk 3D)",
-            "Best Subject Award - Multimedia Production (SPM, Malaysia national examination)",
+            "Utilized Adobe Flash and Autodesk 3D software for the final-year project",
+            "Best Subject Award - Multimedia Production (SPM, Malaysia national examination) and History (2022/2023)",
+            "Basic in Microsoft Office Suite and graphic design software (e.g., Word, Excel, PowerPoint, Adobe Photoshop)",
+            "Basic versatile animator in 2D and 3D animation techniques (e.g., Adobe Flash, Autodesk 3D)",
         ]
     },
 

@@ -1183,7 +1183,7 @@ body.modal-open {
         /* nth-child() counts all siblings but not the child of the siblings */
         & .edu-container:nth-child(3) {
             position: relative;
-            left: 50em;
+            left: 52em;
             grid-row: 2;
         }
 
