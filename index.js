@@ -184,16 +184,16 @@ const experienceData = [
     },
 
     {
-        company: "Douyin Event Crew | Douyin sdn bhd | 2025",
-        duration: "Event Crew • December 2025",
+        company: "Cloud Engineer | ZStack Malaysia Sdn Bhd | 2026",
+        duration: "Internshiop • Aug 2026 - Nov 2026 • 4 mos",
         achievements: [
-            "✅ Contributed to increased event participation by teaching the deployment and usage process",
-            "✅ Generated new user leads through direct engagement and promotional activities in multiple outstation events",
-            "✅ Leveraging free incentives to stimulate active user participation.",
-            "✅ Collected and analyzed customer feedback during promotional activities to provide insights"
+            "✅ Led root-cause investigations, and resolved advanced cloud platform failures such as storage dependency hangs, host boot freezes (/vms_ds dependencies), multipath I/O (mpathl1) hangs, restoring product node availability, and HA communication issue",
+            "✅ Co-facilitated remote and on-site partner enablement and product training session initiatives in Thailand and Malaysia, delivering technical platform training, managing WireGuard infrastructure, and analyzing survey metrics",
+            "✅ Validated deep domain expertise by passing GTAC examinations across Network Fundamentals, Ceph Storage, Disaster Recovery, and Enterprise Cloud Infrastructure. ",
+            "✅ Conducted structured POC (ZSphere and ZStack Cloud) and authored critical SOP documentations"
         ],
-        image: ["img/douyin1.png", "img/douyin2.jpeg", "img/douyin3.jpeg"],
-        skills: ["Lead generation", "Data collection", "Conflict resolution"]
+        image: ["img/ZStack logo.webp", "img/KLEC.jpeg", "img/zstack_office.jpeg"],
+        skills: ["Virtualization", "Networking", "Hypervisor", "Cloud Infrastructure", "High Availability", "Disaster Recovery", "WireGuard VPN"]
     },
 ];
 
