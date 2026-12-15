@@ -1201,58 +1201,68 @@ body.modal-open {
     }
 
     .timeline {
-        display: flex;
-
+        display: block;
         position: absolute;
+        top: 0;
+        bottom: 0;
         left: 50%;
-
-        background-color: white;
         width: 2px;
-        height: 45em;
+        background: rgba(255, 255, 255, 0.35);
         transform: translateX(-50%);
+    }
+
+    #edu-list {
+        position: relative;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 6em;
+        row-gap: 2em;
+        width: auto;
+        margin: 2em 4em;
+    }
+
+    /* CSS nth-child() is 1-indexed, not 0-indexed! It starts counting from 1, not 0. */
+    /* When you use nth-child(), it counts ALL direct children of the parent (#edu-list), regardless of their class or type. */
+    /* That's why timeline is the first element */
+    /* nth-child() counts all siblings but not the child of the siblings */
+    #edu-list .edu-container:nth-child(2) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #edu-list .edu-container:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #edu-list .edu-container:nth-child(4) {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .edu-container {
+        position: relative;
+        margin: 0;
+    }
+
+    .edu-container::before {
+        content: "";
+        position: absolute;
+        top: 1.2em;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fff;
     }
 
     /* important */
     /* allows to create class without declaring it in HTML by using the pseudo-element (::before / ::after) */
     /* content: ''; required for pseudo-element to display */
-    .circle {
-        display: flex;
-        width: 40px;
-        height: 40px;
-        background: white;
-        border-radius: 50%;
-
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        /* Shifts the element left by 50% of its own width (not parent width) */
-        /* Shift back by half the circle's width */
+    .edu-container:nth-child(even)::before {
+        right: calc(-3em - 9px);
     }
 
-    #edu-list {
-        display: grid;
-        grid-template-rows: 1fr 1fr 1fr;
-        width: fit-content;
-        margin-left: 4em;
-
-        /* CSS nth-child() is 1-indexed, not 0-indexed! It starts counting from 1, not 0. */
-        /* When you use nth-child(), it counts ALL direct children of the parent (#edu-list), regardless of their class or type. */
-        /* That's why timeline is the first element */
-        /* nth-child() counts all siblings but not the child of the siblings */
-        & .edu-container:nth-child(3) {
-            position: relative;
-            left: 52em;
-            grid-row: 2;
-        }
-
-        & .edu-container:nth-child(4) {
-            grid-row: 3;
-            /* place in row 3 */
-        }
-    }
-
-    .edu-container {
-        margin: 0;
+    .edu-container:nth-child(odd)::before {
+        left: calc(-3em - 9px);
     }
 }
 

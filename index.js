@@ -60,7 +60,7 @@ const projectData = [
         image: "img/sidequest_project_flyer.png",
         details_img: "img/sidequest_project_flyer.png",
         title: "SideQuest",
-        description: "A mobiile application that allows users to host, participate, and discover in local events, fostering community engagement and social interaction.",
+        description: "A mobile application that allows users to host, participate, and discover in local events, fostering community engagement and social interaction.",
         skills: ["React Native", "TailwindCSS", "ExpressJS", "Typescript", "Socket.io", "PrismaORM", "SQLite", "React Native Maps"],
         source: ""
     },
@@ -87,9 +87,10 @@ const projectData = [
 const projectList = document.getElementById("project-card");
 const projectCardDetails = document.getElementById("project-card-details");
 
-projectData.forEach(pjt => {
+projectData.forEach((pjt, i) => {
     const container = document.createElement("div");
     container.className = "projects";
+    container.dataset.index = i; // Store the index of the project in a data attribute
 
     container.innerHTML = `
     <img src= "${pjt.image}" alt="${pjt.title}">
@@ -108,8 +109,8 @@ projectData.forEach(pjt => {
 projectList.addEventListener("click", (event) => {
     const projectCard = event.target.closest(".projects");
     if (projectCard) {
-        const projectTitle = projectCard.querySelector(".title").textContent;
-        const project = projectData.find(pjt => pjt.title === projectTitle);
+        // const projectTitle = projectCard.querySelector(".title").textContent;
+        const project = projectData[projectCard.dataset.index]; // Retrieve the project data using the stored index
 
         if (project) {
             const sourceLink = project.source ? `
@@ -175,7 +176,7 @@ const experienceData = [
         duration: "Freelance • Oct 2025 - Dec 2025 • 3 mos",
         achievements: [
             "✅ Communicated effectively with guests and staff to provide support and information",
-            "✅ Spearheaded face-to-face promotional activations and direct engagement initiatives to acquire and generate highvalue user leads on-site",
+            "✅ Spearheaded face-to-face promotional activations and direct engagement initiatives to acquire and generate high-value user leads on-site",
             "✅ Managed end-to-end event operations, including setup, crowd control, and real-time problem-solving",
             "✅ Managed end-to-end event floor execution, ensuring smooth attendee flow and efficient post-event dismantling and teardown operations",
         ],
@@ -185,7 +186,7 @@ const experienceData = [
 
     {
         company: "Cloud Engineer | ZStack Malaysia Sdn Bhd | 2026",
-        duration: "Internshiop • Aug 2026 - Nov 2026 • 4 mos",
+        duration: "Internship • Aug 2026 - Nov 2026 • 4 mos",
         achievements: [
             "✅ Led root-cause investigations, and resolved advanced cloud platform failures such as storage dependency hangs, host boot freezes (/vms_ds dependencies), multipath I/O (mpathl1) hangs, restoring product node availability, and HA communication issue",
             "✅ Co-facilitated remote and on-site partner enablement and product training session initiatives in Thailand and Malaysia, delivering technical platform training, managing WireGuard infrastructure, and analyzing survey metrics",
@@ -233,7 +234,7 @@ const educationData = [
         program: "Diploma in Software Engineering",
         achievements: [
             "A CGPA of 3.94 was maintained throughout the diploma studies",
-            "4.0 GPA for both first, second, fourth, and fifth semesters",
+            "4.0 GPA for my first, second, fourth, and fifth semesters",
             "Full-stack developer (Built mobile and web applications using modern technologies)",
             "Rust Malaysia Greet-Up Meetup"
         ]
