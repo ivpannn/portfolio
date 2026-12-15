@@ -276,3 +276,144 @@ educationData.forEach(edu => {
 
     eduList.appendChild(container);
 });
+
+// ===== Luxury cursor trail =====
+(() => {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer || reduceMotion) return; // touch / reduced-motion users keep the normal cursor
+
+    // ---- tweak these ----
+    const TRAIL_POINTS = 26;              // longer = longer tail
+    const FOLLOW = 0.42;                  // 0-1: how tightly each point follows the previous one
+    const RING_EASE = 0.16;               // lower = ring lags more
+    const HEAD_WIDTH = 3.2;               // px thickness at the cursor
+    const HEAD_RGB = [245, 241, 234];     // warm white
+    const TAIL_RGB = [81, 156, 3];        // your green #519C03
+    const INTERACTIVE = 'a, button, #ham-menu, .projects, .picture, .skill-item';
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cursor-trail';
+    const ctx = canvas.getContext('2d');
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    document.body.append(canvas, dot, ring);
+
+    let w = 0, h = 0;
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2); // crisp on retina, capped for speed
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const mouse = { x: -100, y: -100 };
+    const ringPos = { x: -100, y: -100 };
+    const points = Array.from({ length: TRAIL_POINTS }, () => ({ x: -100, y: -100 }));
+    let running = false;
+    let snap = true;   // true = next move teleports the trail (avoids a streak from the old position)
+    let last = 0;
+
+    const mix = (a, b, t) => a + (b - a) * t;
+
+    function frame(now) {
+        // dt = 1 at 60fps, so 120/144Hz screens animate at the same speed
+        const dt = Math.min((now - last) / 16.667, 3);
+        last = now;
+        const follow = 1 - Math.pow(1 - FOLLOW, dt);
+        const ringK = 1 - Math.pow(1 - RING_EASE, dt);
+
+        // each point chases the one before it; the first chases the mouse
+        let target = mouse;
+        let motion = 0;
+        for (const p of points) {
+            const dx = target.x - p.x;
+            const dy = target.y - p.y;
+            p.x += dx * follow;
+            p.y += dy * follow;
+            motion += Math.abs(dx) + Math.abs(dy);
+            target = p;
+        }
+
+        motion += Math.abs(mouse.x - ringPos.x) + Math.abs(mouse.y - ringPos.y);
+        ringPos.x += (mouse.x - ringPos.x) * ringK;
+        ringPos.y += (mouse.y - ringPos.y) * ringK;
+        ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`;
+
+        // draw the tapered ribbon
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineCap = 'round';
+        for (let i = 1; i < points.length - 1; i++) {
+            const t = 1 - i / points.length;      // 1 at the head -> 0 at the tail
+            const a = Math.pow(t, 1.6);           // fades faster toward the tail
+            const p0 = points[i - 1], p1 = points[i], p2 = points[i + 1];
+            const r = Math.round(mix(TAIL_RGB[0], HEAD_RGB[0], t));
+            const g = Math.round(mix(TAIL_RGB[1], HEAD_RGB[1], t));
+            const b = Math.round(mix(TAIL_RGB[2], HEAD_RGB[2], t));
+
+            ctx.beginPath();
+            ctx.moveTo((p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
+            ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+
+            ctx.strokeStyle = `rgba(${r},${g},${b},${a * 0.14})`;   // soft glow pass
+            ctx.lineWidth = HEAD_WIDTH * t * 4;
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(${r},${g},${b},${a * 0.9})`;    // crisp core pass
+            ctx.lineWidth = Math.max(HEAD_WIDTH * t, 0.4);
+            ctx.stroke();
+        }
+
+        if (motion > 0.2) {
+            requestAnimationFrame(frame);
+        } else {                       // everything has settled: stop the loop
+            running = false;
+            ctx.clearRect(0, 0, w, h);
+        }
+    }
+
+    function start() {
+        if (running) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
+
+        if (snap) {
+            snap = false;
+            ringPos.x = mouse.x;
+            ringPos.y = mouse.y;
+            points.forEach(p => { p.x = mouse.x; p.y = mouse.y; });
+            document.documentElement.classList.add('has-custom-cursor'); // hides the system cursor
+            dot.classList.add('is-visible');
+            ring.classList.add('is-visible');
+        }
+        start();
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+        snap = true;
+        dot.classList.remove('is-visible');
+        ring.classList.remove('is-visible');
+    });
+
+    document.addEventListener('pointerover', (e) => {
+        const hovering = e.target instanceof Element && !!e.target.closest(INTERACTIVE);
+        ring.classList.toggle('is-hover', hovering);
+        dot.classList.toggle('is-hover', hovering);
+    });
+    window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
+    window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+})();

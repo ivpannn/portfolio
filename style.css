@@ -50,6 +50,7 @@ body::-webkit-scrollbar {
     text-align: center;
 
     z-index: 9999;
+    padding-inline: 1rem;
 
     animation: navbar-move linear both;
     /* both = forwards: Keeps the final animation state after it completes (at 10% scroll and beyond)
@@ -312,7 +313,7 @@ body::-webkit-scrollbar {
     /* box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.524); */
     border: 2px solid rgb(255, 255, 255);
 
-    & .resume-btn a {
+    & a {
         color: rgb(255, 255, 255);
     }
 }
@@ -346,6 +347,18 @@ body::-webkit-scrollbar {
     #pfp {
         position: relative;
         z-index: 2;
+    }
+
+    .hero-greeting {
+        font-size: 30px;
+        margin: 0;
+        display: flex;
+    }
+
+    .hero-name {
+        font-size: 118px;
+        font-weight: bold;
+        margin: 0;
     }
 
     #bg-moving-text {
@@ -1321,5 +1334,93 @@ body.modal-open {
             font-size: 18px;
             margin: 2.5em 0;
         }
+    }
+}
+
+/* ===== Cursor trail ===== */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+    cursor: none !important;
+    /* delete this rule if you'd rather keep the normal arrow cursor */
+}
+
+.cursor-trail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100000;
+    /* above the project modal (10001) and navbar (9999) */
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 100001;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    will-change: transform;
+}
+
+.cursor-dot.is-visible,
+.cursor-ring.is-visible {
+    opacity: 1;
+}
+
+.cursor-dot::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #f5f1ea;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-ring::before {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 241, 234, 0.35);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.cursor-dot.is-hover::before {
+    transform: scale(0.4);
+}
+
+.cursor-ring.is-hover::before {
+    transform: scale(1.6);
+    border-color: rgba(81, 156, 3, 0.9);
+    background-color: rgba(81, 156, 3, 0.08);
+}
+
+.cursor-ring.is-down::before {
+    transform: scale(0.8);
+}
+
+.cursor-ring.is-hover.is-down::before {
+    transform: scale(1.35);
+}
+
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
+
+    .cursor-trail,
+    .cursor-dot,
+    .cursor-ring {
+        display: none;
     }
 }
