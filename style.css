@@ -27,6 +27,7 @@ body::-webkit-scrollbar {
         radial-gradient(ellipse 2200px 1800px at 5% 71%, #519C03 0%, transparent 10%),
         black !important;
     height: 100vh;
+    height: 100dvh;
 }
 
 /* Logo */
@@ -52,15 +53,14 @@ body::-webkit-scrollbar {
     z-index: 9999;
     padding-inline: 1rem;
 
-    animation: navbar-move linear both;
-    /* both = forwards: Keeps the final animation state after it completes (at 10% scroll and beyond)
-    backwards: Applies the initial state before the animation starts (at 0% scroll) */
-    animation-timeline: scroll();
-    /* view() = the animation only happens when the particular element is visible on the screen */
-    animation-range: entry 0% cover 10%;
-    /* element happen when the element start to enter the viewport */
-    /* the animation happen when the 0% of the element is visible on the screen*/
-    /* cover = ensures the element fully completes the animation by the time it reaches 10% of the viewport */
+}
+
+@supports (animation-timeline: scroll()) {
+    #navbar {
+        animation: navbar-move linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0% 10%;
+    }
 }
 
 /* important */
@@ -122,10 +122,12 @@ body::-webkit-scrollbar {
     z-index: 0;
 
     overflow-y: auto;
+    pointer-events: none;
 }
 
 .ham-element.active {
     transform: translateY(0);
+    pointer-events: auto;
 }
 
 .ham-element a {
@@ -169,6 +171,7 @@ body::-webkit-scrollbar {
         width: auto;
         background: none;
         backdrop-filter: none;
+        pointer-events: auto;
 
         display: flex !important;
         align-items: center;
@@ -197,53 +200,77 @@ body::-webkit-scrollbar {
 
 /* pfp */
 #profile {
+    position: relative;
     min-height: 100vh;
-    display: block;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    padding: calc(64px + 2rem + env(safe-area-inset-top, 0px)) 1.5rem 2.5rem;
     text-align: center;
+}
+
+#pfp {
+    position: relative;
+    z-index: 2;
 }
 
 #pfp img {
     width: 200px;
     height: auto;
-    border-radius: 100%;
-    margin-top: 8em;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    margin: 0;
 }
 
 .profile-roles {
-    font-size: 22px;
-    margin: 0.2em 0;
+    font-size: clamp(1rem, 4vw, 1.375rem);
+    margin: 0;
     color: rgb(211, 211, 211);
 }
 
 #content-wrapper {
-    /* position: relative; */
-    min-height: 165px;
-    /* To make sure that the block is cover the entire lines */
-    /* padding-left: 6em; */
-    /* padding for the content */
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 1em;
-    margin-top: 1em;
+    width: 100%;
+    max-width: 42rem;
+    box-sizing: border-box;
+    padding: 0 1rem;
+    min-height: 165px;
+    align-items: center;
 }
 
 .line {
     width: 4px;
-    min-height: 165px;
     background-color: rgba(255, 255, 255, 0.285);
     border-radius: 3px;
-    margin: 0 0 0 2em;
+    margin: 0;
     flex-shrink: 0;
+    align-self: stretch;
 }
 
 .profile-content {
     color: rgb(178, 178, 178);
-    font-size: 17px;
+    font-size: clamp(0.95rem, 4vw, 1.0625rem);
     line-height: 1.4em;
-    margin: 1.3em 2em 0 0;
-
+    flex: 1;
+    margin: 0;
     text-align: justify;
+}
+
+#pfp-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: min(100%, 42rem);
 }
 
 /* Contact info */
@@ -252,7 +279,8 @@ body::-webkit-scrollbar {
     flex-direction: row;
     justify-content: center;
     text-align: center;
-    gap: 1em;
+    gap: 1.25rem;
+    margin: 0;
 
     & img {
         width: 30px;
@@ -286,7 +314,7 @@ body::-webkit-scrollbar {
 
 /* Resume */
 #resume {
-    margin-top: 0px;
+    margin: 0;
 
     & a {
         text-decoration: none;
@@ -295,6 +323,8 @@ body::-webkit-scrollbar {
 }
 
 .resume-btn {
+    display: inline-block;
+    font-family: inherit;
     transition-duration: 0.3s;
 
     border-radius: 15px;
@@ -305,7 +335,7 @@ body::-webkit-scrollbar {
     backdrop-filter: blur(20px);
     font-size: 15px;
 
-    margin-top: 1em;
+    margin-top: 0;
 }
 
 .resume-btn:hover {
@@ -313,15 +343,64 @@ body::-webkit-scrollbar {
     /* box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.524); */
     border: 2px solid rgb(255, 255, 255);
 
-    & a {
-        color: rgb(255, 255, 255);
+}
+
+/* The marquee remains horizontal on small screens as well as desktop. */
+#bg-moving-text {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: slideLeft 150s linear infinite;
+}
+
+.bg-moving-text {
+    font-size: clamp(5rem, 19.53vw, 12.5rem);
+    font-weight: 900;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.030);
+    margin: 0;
+    padding-right: 1em;
+}
+
+@keyframes slideLeft {
+    0% {
+        transform: translateX(0);
     }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.hero-greeting {
+    font-size: clamp(1.25rem, 3vw, 1.875rem);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-name {
+    font-size: clamp(2rem, 9vw, 3rem);
+    font-weight: bold;
+    margin: 0;
 }
 
 @media (min-width: 1024px) {
     #profile {
         position: relative;
         overflow: hidden;
+        min-height: 100vh;
         display: grid;
         grid-template-columns: auto 1fr;
         grid-template-rows: auto;
@@ -331,12 +410,16 @@ body::-webkit-scrollbar {
     }
 
     #pfp {
+        display: none;
+    }
+
+    #pfp {
         grid-column: 2;
         grid-row: 1;
 
         & img {
             /* position: absolute; */
-            top: 10;
+            top: 10px;
             width: 400px;
             margin: 0;
             margin-top: 11em;
@@ -349,59 +432,20 @@ body::-webkit-scrollbar {
         z-index: 2;
     }
 
-    .hero-greeting {
-        font-size: 30px;
-        margin: 0;
-        display: flex;
-    }
-
     .hero-name {
         font-size: 118px;
-        font-weight: bold;
-        margin: 0;
     }
 
-    #bg-moving-text {
-        position: absolute;
-        top: 30%;
-        left: 0;
-        transform: traslateY(-50%);
-        width: 100%;
-        z-index: 0;
-        pointer-events: none;
-        user-select: none;
-        overflow: hidden;
-    }
-
-    .marquee-track {
-        display: flex;
-        width: max-content;
-        animation: slideLeft 150s linear infinite;
-    }
-
-    .bg-moving-text {
-        font-size: 200px;
-        font-weight: 900;
-        white-space: nowrap;
-        color: rgba(255, 255, 255, 0.024);
-        margin: 0;
-        padding-right: 1em;
-    }
-
-    @keyframes slideLeft {
-        0% {
-            transform: translateX(0);
-        }
-
-        100% {
-            transform: translateX(-50%);
-        }
+    .hero-greeting {
+        justify-content: flex-start;
     }
 
     #pfp-wrapper {
+        display: block;
         grid-column: 1;
         grid-row: 1;
         margin: 11em 0 0 8em;
+        width: auto;
     }
 
     #pfp-wrapper h1 {
@@ -413,12 +457,14 @@ body::-webkit-scrollbar {
 
     .profile-roles {
         font-size: 35px;
+        margin: 0.2em 0;
         margin-left: 0;
         width: max-content;
     }
 
     .line {
         margin: 0;
+        align-self: stretch;
     }
 
     .profile-content {
@@ -427,7 +473,19 @@ body::-webkit-scrollbar {
         margin: 1.2em 1em;
     }
 
-    #contect-me,
+    #content-wrapper {
+        width: auto;
+        max-width: 550px;
+        min-height: 165px;
+        padding: 0;
+        margin-top: 1em;
+    }
+
+    #bg-moving-text {
+        top: 30%;
+    }
+
+    #contact-me,
     #social-media,
     #resume {
         grid-column: 1;
@@ -454,10 +512,14 @@ body::-webkit-scrollbar {
             margin: 0;
         }
 
-        & .resume-btn a {
+        & .resume-btn {
             font-size: 12px;
             color: rgb(193, 193, 193);
         }
+    }
+
+    #bg-moving-text {
+        top: 45%;
     }
 }
 
@@ -489,14 +551,16 @@ body::-webkit-scrollbar {
     /* overflow-x: scroll;
     overflow-y: hidden; */
     overflow: hidden;
-    width: calc(100% - 35px);
+    box-sizing: border-box;
+    width: 100%;
 
     position: relative;
     display: flex;
     justify-content: flex-start;
     align-items: center;
     gap: 1.5em;
-    margin: 1em 1em;
+    margin: 1em auto;
+    padding: 0 1em;
 
     &::-webkit-scrollbar {
         display: none;
